@@ -13,7 +13,7 @@ import {
 function Hero() {
   const fullText = "Frontend Developer";
 
-  const [displayedText, setDisplayedText] = useState("");
+  const [setDisplayedText] = useState("");
 
   const [textIndex, setTextIndex] = useState(0);
 
@@ -26,7 +26,7 @@ function Hero() {
     }, 70);
 
     return () => clearTimeout(timer);
-  }, [textIndex, fullText]);
+  });
   const containerVariants = {
     hidden: {
       opacity: 0,
@@ -103,17 +103,6 @@ function Hero() {
 
                 <span className="text-[#2D2722]">Sharma</span>
               </h1>
-            </motion.div>
-
-            {/* Typing */}
-            <motion.div variants={itemVariants}>
-              <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold">
-                <span className="text-[#4B3A2C]">I'm a </span>
-
-                <span className="text-[#8C5B2F]">{displayedText}</span>
-
-                <span className="animate-pulse text-[#8C5B2F]">|</span>
-              </h2>
             </motion.div>
 
             {/* Buttons */}
