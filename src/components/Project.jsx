@@ -26,13 +26,13 @@ function Projects() {
   return (
     <section
       id="projects"
-      className="relative overflow-hidden py-28 bg-[#D8B17A]"
+      className="relative overflow-hidden py-20 sm:py-24 lg:py-28 bg-[#D8B17A]"
     >
       {/* Background */}
       <div className="absolute inset-0">
-        {/* Paper */}
         <div className="absolute inset-0 bg-[#D8B17A]" />
 
+        {/* Grid */}
         <div
           className="absolute inset-0 opacity-20"
           style={{
@@ -56,29 +56,28 @@ function Projects() {
 
         {/* Glow */}
         <div className="absolute top-0 left-0 w-[700px] h-[700px] rounded-full bg-white/20 blur-[180px]" />
-
         <div className="absolute bottom-0 right-0 w-[650px] h-[650px] rounded-full bg-amber-900/10 blur-[180px]" />
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-10">
+      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
         {/* Heading */}
-
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
           viewport={{ once: true }}
-          className="mb-20"
+          className="mb-12 sm:mb-16 lg:mb-20 text-center lg:text-left"
         >
-          <h1 className="font-mono text-5xl md:text-7xl font-black uppercase tracking-tight text-[#2D2722]">
+          <h1 className="font-mono text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black uppercase tracking-tight text-[#2D2722]">
             Projects & Experience
           </h1>
+
+          <div className="mt-4 h-1 w-20 sm:w-24 lg:w-28 rounded-full bg-[#2D2722] mx-auto lg:mx-0" />
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
           {projectsData.map((project, index) => {
             const activeIdx = currentImage[project.id] || 0;
-
             return (
               <motion.div
                 key={project.id}
@@ -90,62 +89,62 @@ function Projects() {
                 }}
                 viewport={{ once: true }}
                 whileHover={{
-                  y: -12,
+                  y: -8,
                 }}
                 className="group overflow-hidden rounded-3xl bg-[#2F2F2F] border border-[#474747] shadow-2xl"
               >
                 {/* Image Section */}
-                <div className="relative overflow-hidden p-8 pb-0">
+                <div className="relative overflow-hidden p-4 sm:p-6 lg:p-8 pb-0">
                   <div className="relative overflow-hidden rounded-2xl">
                     <img
                       src={project.images[activeIdx]}
                       alt={project.title}
-                      className="w-full h-auto max-h-[350px] object-contain transition duration-700 group-hover:scale-105"
+                      className="w-full h-52 sm:h-72 lg:h-[350px] object-contain transition duration-700 group-hover:scale-105"
                     />
 
-                    {/* Dark Gradient */}
+                    {/* Overlay */}
                     <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
 
                     {/* Previous */}
                     <button
                       onClick={() => prevImage(project)}
-                      className="absolute left-3 top-1/2 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-xl bg-black/50 text-white opacity-0 backdrop-blur transition-all duration-300 group-hover:opacity-100 hover:bg-[#8C6A44]"
+                      className="absolute left-2 sm:left-3 top-1/2 -translate-y-1/2 flex h-9 w-9 sm:h-11 sm:w-11 items-center justify-center rounded-xl bg-black/50 text-white backdrop-blur transition hover:bg-[#8C6A44]"
                     >
-                      <ChevronLeft size={22} />
+                      <ChevronLeft size={20} />
                     </button>
 
                     {/* Next */}
                     <button
                       onClick={() => nextImage(project)}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-xl bg-black/50 text-white opacity-0 backdrop-blur transition-all duration-300 group-hover:opacity-100 hover:bg-[#8C6A44]"
+                      className="absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 flex h-9 w-9 sm:h-11 sm:w-11 items-center justify-center rounded-xl bg-black/50 text-white backdrop-blur transition hover:bg-[#8C6A44]"
                     >
-                      <ChevronRight size={22} />
+                      <ChevronRight size={20} />
                     </button>
 
-                    {/* Image Counter */}
-                    <div className="absolute right-4 top-4 rounded-full bg-black/60 px-3 py-1 text-xs font-semibold text-white backdrop-blur">
+                    {/* Counter */}
+                    <div className="absolute right-3 top-3 rounded-full bg-black/60 px-3 py-1 text-xs font-semibold text-white backdrop-blur">
                       {activeIdx + 1} / {project.images.length}
                     </div>
                   </div>
                 </div>
 
                 {/* Content */}
-                <div className="flex flex-1 flex-col p-8">
-                  {/* Project Title */}
+                <div className="flex flex-1 flex-col p-5 sm:p-6 lg:p-8">
+                  {/* Title */}
                   <motion.h3
                     whileHover={{ x: 4 }}
-                    className="mb-5 font-mono text-3xl font-black uppercase tracking-wide text-[#F4D6A0]"
+                    className="mb-4 text-2xl sm:text-3xl font-mono font-black uppercase tracking-wide text-[#F4D6A0]"
                   >
                     {project.title}
                   </motion.h3>
 
                   {/* Description */}
-                  <p className="mb-8 flex-1 text-lg leading-9 text-[#ECE4DA]">
+                  <p className="mb-6 flex-1 text-base sm:text-lg leading-7 sm:leading-8 text-[#ECE4DA]">
                     {project.description}
                   </p>
 
-                  {/* Tech Stack */}
-                  <div className="mb-8 flex flex-wrap gap-3">
+                  {/* Technologies */}
+                  <div className="mb-6 flex flex-wrap gap-2 sm:gap-3">
                     {project.technologies.map((tech) => (
                       <motion.span
                         key={tech}
@@ -153,7 +152,7 @@ function Projects() {
                           scale: 1.08,
                           y: -3,
                         }}
-                        className="rounded-full border border-[#8C6A44] bg-[#3B3B3B] px-4 py-2 text-sm font-semibold text-[#F4D6A0] transition-all duration-300"
+                        className="rounded-full border border-[#8C6A44] bg-[#3B3B3B] px-3 sm:px-4 py-2 text-xs sm:text-sm font-semibold text-[#F4D6A0]"
                       >
                         {tech}
                       </motion.span>
@@ -161,12 +160,10 @@ function Projects() {
                   </div>
 
                   {/* Divider */}
-                  <div className="mb-8 h-px w-full bg-gradient-to-r from-[#8C6A44] via-[#F4D6A0]/40 to-transparent" />
-
+                  <div className="mb-6 h-px w-full bg-gradient-to-r from-[#8C6A44] via-[#F4D6A0]/40 to-transparent" />
                   {/* Footer */}
-                  <div className="mt-auto flex items-center justify-between">
-                    {" "}
-                    {/* Code Button */}
+                  <div className="mt-auto flex flex-col sm:flex-row gap-4 sm:items-center sm:justify-between">
+                    {/* GitHub Button */}
                     <motion.a
                       href={project.github}
                       target="_blank"
@@ -175,12 +172,15 @@ function Projects() {
                         scale: 1.05,
                         y: -4,
                       }}
-                      whileTap={{ scale: 0.95 }}
-                      className="flex items-center gap-3 rounded-xl bg-[#8C6A44] px-6 py-3 font-semibold text-[#F4D6A0] shadow-lg transition-all duration-300 hover:bg-[#9C7345]"
+                      whileTap={{
+                        scale: 0.95,
+                      }}
+                      className="flex w-full sm:w-auto items-center justify-center gap-3 rounded-xl bg-[#8C6A44] px-6 py-3 font-semibold text-[#F4D6A0] shadow-lg transition-all duration-300 hover:bg-[#9C7345]"
                     >
                       <Github size={20} />
                       Code
                     </motion.a>
+
                     {/* Live Demo Button */}
                     <motion.a
                       href={project.demo}
@@ -190,8 +190,10 @@ function Projects() {
                         scale: 1.05,
                         y: -4,
                       }}
-                      whileTap={{ scale: 0.95 }}
-                      className="flex items-center gap-3 rounded-xl border-2 border-[#8C6A44] px-6 py-3 font-semibold text-[#F4D6A0] transition-all duration-300 hover:bg-[#8C6A44] hover:text-white"
+                      whileTap={{
+                        scale: 0.95,
+                      }}
+                      className="flex w-full sm:w-auto items-center justify-center gap-3 rounded-xl border-2 border-[#8C6A44] px-6 py-3 font-semibold text-[#F4D6A0] transition-all duration-300 hover:bg-[#8C6A44] hover:text-white"
                     >
                       <ExternalLink size={20} />
                       Live Demo
